@@ -8,7 +8,7 @@
 # environment or the make command line so CI can pin an exact commit per build:
 #   make FLIPPER_BOOT_MENU_VERSION=<sha>
 FLIPPER_BOOT_MENU_VERSION ?= dev
-FLIPPER_BOOT_MENU_SITE = https://github.com/flipperdevices/flipctl-slint.git
+FLIPPER_BOOT_MENU_SITE = https://github.com/flipperdevices/flipctl.git
 FLIPPER_BOOT_MENU_SITE_METHOD = git
 
 # The binary is a workspace member, and cargo cannot install from a virtual

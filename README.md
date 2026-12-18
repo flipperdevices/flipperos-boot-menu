@@ -20,13 +20,13 @@ read from that profile's own BLS entry. The menu supplies none of its own.
 
 | | |
 |---|---|
-| [flipper-boot-menu](https://github.com/flipperdevices/flipctl-slint) | the menu, drawn on the 256x144 SPI panel |
+| [flipper-boot-menu](https://github.com/flipperdevices/flipctl) | the menu, drawn on the 256x144 SPI panel |
 | [flipperos-btrfs-tools](https://github.com/flipperdevices/flipperos-btrfs-tools) | `list-profiles`, `flipmeta`, `boot-profile` |
 | kexec-tools, btrfs-progs, dtc, jq, tinycbor | what those three shell out to |
 | coreutils, mawk, util-linux binaries | the dialects and tools the scripts are written for |
 | BusyBox + eudev | init, the shell, and /dev |
 
-The menu is a binary of its own in the flipctl-slint tree, not flipctl with things
+The menu is a binary of its own in the flipctl repository, not flipctl with things
 switched off: it takes flipper-ui with `device` and `slint` and compiles its own
 entry file, so flipctl's other screens are never built at all. It owns the DRM card
 and reads the buttons from evdev, so unlike the installer's GUI it needs no libinput,
