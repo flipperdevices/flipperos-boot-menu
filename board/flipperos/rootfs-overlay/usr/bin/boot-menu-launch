@@ -56,13 +56,12 @@ done
 diag() { echo "boot-menu-launch: $*" >/dev/kmsg 2>/dev/null || true; }
 diag "console=$con mode=$mode tui=$tui"
 
-# Take the kernel's text console off the framebuffer, which here is the panel.
+# Take the kernel's text console off the framebuffer, which is HDMI/DP: the panel
+# registers none.
 #
-# fbcon binds to fb0 unless the cmdline says otherwise, and this image does not choose
-# its own cmdline: it runs under whatever the loader passes, so an entry without
-# fbcon=map:1 has every kernel message painting over the menu. Unbinding is the half we
-# control, and it costs nothing the panel wants: messages still reach the UARTs, so the
-# serial log stays whole.
+# With console=tty1 on the command line every kernel message would otherwise scroll
+# there while the menu is up. Messages still reach the UARTs, so the serial log stays
+# whole, and boot-pivot binds the console back for the profile.
 for vtcon in /sys/class/vtconsole/vtcon*; do
 	[ -r "$vtcon/name" ] || continue
 	case "$(cat "$vtcon/name")" in
