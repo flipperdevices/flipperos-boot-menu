@@ -56,6 +56,17 @@ err=$(mount -t btrfs -o "rw,subvol=$SUBVOL" "$DEV" "$NEWROOT" 2>&1) \
     || back "cannot mount $SUBVOL on $DEV: $err"
 [ -x "$NEWROOT$INIT" ] || back "no init at $INIT inside $SUBVOL"
 
+# boot-menu-launch took the text console off the framebuffer for the menu. The profile runs
+# on this same kernel, so nothing would put it back and its VTs would stay blank.
+for _v in /sys/class/vtconsole/vtcon*; do
+    [ -r "$_v/name" ] || continue
+    case "$(cat "$_v/name")" in
+        *"frame buffer"*)
+            echo 1 > "$_v/bind" 2>/dev/null \
+                && diag "bound ${_v##*/} back to the framebuffer" ;;
+    esac
+done
+
 diag "switch_root into $SUBVOL on $DEV, init $INIT"
 # Moves /dev, /proc, /sys and /run across, frees this initramfs, and execs the profile's init
 # in our place: PID 1 becomes the profile's.
